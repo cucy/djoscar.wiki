@@ -44,6 +44,35 @@ Oscar在生产中被用于生产从啤酒垫到iPad的各种应用。源于GITHU
 - [Getting help](https://django-oscar.readthedocs.io/en/latest/internals/getting_help.html)
 - [Glossary](https://django-oscar.readthedocs.io/en/latest/ref/glossary.html)
 
+### Using Oscar
+
+All you need to start developing an Oscar project.
+
+- [Customising Oscar](https://django-oscar.readthedocs.io/en/latest/topics/customisation.html)
+- [Dynamic class loading explained](https://django-oscar.readthedocs.io/en/latest/topics/class_loading_explained.html)
+- [Prices and availability](https://django-oscar.readthedocs.io/en/latest/topics/prices_and_availability.html)
+- [Deploying Oscar](https://django-oscar.readthedocs.io/en/latest/topics/deploying.html)
+- [Translation](https://django-oscar.readthedocs.io/en/latest/topics/translation.html)
+- [Upgrading](https://django-oscar.readthedocs.io/en/latest/topics/upgrading.html)
+- [Forking an app](https://django-oscar.readthedocs.io/en/latest/topics/fork_app.html)
+
+Reference:
+
+- [Core functionality](https://django-oscar.readthedocs.io/en/latest/ref/core.html)
+- [Oscar's apps](https://django-oscar.readthedocs.io/en/latest/ref/apps/index.html)
+- [Recipes](https://django-oscar.readthedocs.io/en/latest/howto/index.html)
+- [Oscar settings](https://django-oscar.readthedocs.io/en/latest/ref/settings.html)
+- [Signals](https://django-oscar.readthedocs.io/en/latest/ref/signals.html)
+- [Template tags](https://django-oscar.readthedocs.io/en/latest/ref/templatetags.html)
+
+### The Oscar open-source project
+
+Learn about the ideas behind Oscar and how you can contribute.
+
+- [Oscar design decisions](https://django-oscar.readthedocs.io/en/latest/internals/design-decisions.html)
+- [Release notes](https://django-oscar.readthedocs.io/en/latest/releases/index.html)
+- [Contributing to Oscar](https://django-oscar.readthedocs.io/en/latest/internals/contributing/index.html)
+
 
 
 

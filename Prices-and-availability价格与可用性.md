@@ -156,3 +156,68 @@ PuxaseFipe类是具有属性的命名元组：
 
 Oscar also provides a “structured” strategy class which provides overridable methods for selecting the stockrecord, and determining pricing and availability policies:
 奥斯卡还提供了一个“结构化”策略类，它提供了用于选择股票记录的可重写方法，并确定了定价和可用性策略：
+
+
+> *class*`oscar.apps.partner.strategy.``Structured`(*request=None*)[[source\]](http://docs.oscarcommerce.com/en/latest/_modules/oscar/apps/partner/strategy.html#Structured) 
+
+A strategy class which provides separate, overridable methods for determining the 3 things that a `PurchaseInfo` instance requires: 
+一个策略类，它提供了单独的、可重写的方法来确定“PuffaseIngIn”实例需要的3件事：
+
+1. A stockrecord
+2. A pricing policy
+3. An availability policy
+
+1。股票记录
+2。定价政策
+3。可用性策略
+> `availability_policy`(*product*, *stockrecord*)[[source\]](http://docs.oscarcommerce.com/en/latest/_modules/oscar/apps/partner/strategy.html#Structured.availability_policy) 
+
+Return the appropriate availability policy 返回适当的可用性策略
+
+> `fetch_for_parent`(*product*)[[source\]](http://docs.oscarcommerce.com/en/latest/_modules/oscar/apps/partner/strategy.html#Structured.fetch_for_parent) 
+
+Given a parent product, fetch a `StockInfo` instance  给定一个父产品，获取一个StutkFo实例。
+
+> `fetch_for_product`(*product*, *stockrecord=None*)[[source\]](http://docs.oscarcommerce.com/en/latest/_modules/oscar/apps/partner/strategy.html#Structured.fetch_for_product) 
+
+Return the appropriate `PurchaseInfo` instance.
+This method is not intended to be overridden.
+
+返回相应的PurraseFielt实例。
+此方法不打算重写。
+
+> `pricing_policy`(*product*, *stockrecord*)[[source\]](http://docs.oscarcommerce.com/en/latest/_modules/oscar/apps/partner/strategy.html#Structured.pricing_policy) 
+
+Return the appropriate pricing policy  返回适当的定价政策
+
+> `select_children_stockrecords`(*product*)[[source\]](http://docs.oscarcommerce.com/en/latest/_modules/oscar/apps/partner/strategy.html#Structured.select_children_stockrecords) 
+
+Select appropriate stock record for all children of a product 为产品的所有儿童选择适当的库存记录
+
+> `select_stockrecord`(*product*)[[source\]](http://docs.oscarcommerce.com/en/latest/_modules/oscar/apps/partner/strategy.html#Structured.select_stockrecord) 
+
+Select the appropriate stockrecord  选择适当的库存记录
+
+For most projects, subclassing and overriding the `Structured` base class should be sufficient. However, Oscar also provides mixins to easily compose the appropriate strategy class for your domain. 
+
+对于大多数项目，子类和重写“结构化”基类应该足够了。不过，奥斯卡还提供了MIXIN，方便为您的域编写适当的策略类。
+
+## Currency 日元汇率
+
+Oscar allows you to define a currency code for each stock - a text field that defaults to `settings.OSCAR_DEFAULT_CURRENCY`.
+
+By default, Oscar expects all products added to a single basket to have the same currency. It does not however do any logic to select the appropriate stock record to achieve this - you must implement this yourself in the [`select_stockrecord()`](http://docs.oscarcommerce.com/en/latest/ref/apps/partner.html#oscar.apps.partner.strategy.Structured.select_stockrecord) method. Oscar does not determine or store user currency and uses it only for formatting product price. More complex logic, like currency switch or conversion can be implemented additionally.
+
+More about currency formatting configuration - [OSCAR_CURRENCY_FORMAT](http://docs.oscarcommerce.com/en/latest/ref/settings.html#currency-format-setting).
+
+奥斯卡允许您为每个股票定义一个货币代码——一个默认为“Stask.OsCARDeFultTyCurrar”的文本字段。
+默认情况下，奥斯卡预期添加到单个篮子中的所有产品都具有相同的货币。然而，它没有任何逻辑来选择适当的股票记录来实现这一点——您必须在[ [选择TyStReLogReordNo（）] ]中实现这一点（http://dcs.OsCARCux.com）/Eng/Endo/Ref/Apps/Palm。奥斯卡不确定或存储用户货币，仅用于格式化产品价格。更复杂的逻辑，如货币开关或转换，可以另外实现。
+更多关于货币格式化配置——[ OsCARCurryCyyGyFrase]（http://DOCS.OsCARCudio.COM/En/Nest/Ref/Stase.
+
+## Loading a strategy 加载策略
+
+Strategy instances are determined by the `Selector` class:
+
+策略实例由选择器类决定：
+
+
